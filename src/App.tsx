@@ -10,17 +10,21 @@ import { RetellPanel } from './components/RetellPanel';
 import { Scaffold } from './components/Scaffold';
 import { ITEMS } from './data/items';
 import { THEMES } from './data/themes';
+import { recommendedTier } from './lib/tiers';
 import {
   STAGES,
   computeStage,
   defaultItemProgress,
   loadProgress,
+  markChunk,
   markGate,
   markStuck,
+  openTier,
   saveProgress,
   type Gate,
   type ProgressMap
 } from './store/progress';
+import type { ChunkTier } from './types';
 
 export default function App() {
   const [itemId, setItemId] = useState(ITEMS[0].id);
@@ -29,6 +33,7 @@ export default function App() {
   const [sentences, setSentences] = useState<string[]>([]);
   const [logicTemplate, setLogicTemplate] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress());
+  const [tier, setTier] = useState<ChunkTier>(1);
 
   const item = ITEMS.find((candidate) => candidate.id === itemId) ?? ITEMS[0];
   const theme = THEMES.find((candidate) => candidate.id === item.themeId);
@@ -36,6 +41,7 @@ export default function App() {
   const stage = computeStage(progress);
   const unlocked = STAGES.indexOf(stage) >= STAGES.indexOf('retell');
   const templateName = LOGIC_TEMPLATES.find((entry) => entry.id === logicTemplate)?.name;
+  const reference = item.references[tier];
 
   useEffect(() => {
     saveProgress(progress);
@@ -44,7 +50,10 @@ export default function App() {
   useEffect(() => {
     setLevel(item.level);
     setSentences([]);
-  }, [item.id, item.level]);
+    setTier(recommendedTier(item, progress[item.id]));
+    // 切换条目时重新给出建议档位；进度变化不打断正在练的那一档
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [item.id]);
 
   const handleGate = (gate: Gate, done: boolean) => {
     setProgress((current) => markGate(current, item.id, gate, done));
@@ -52,6 +61,14 @@ export default function App() {
 
   const handleStuck = (text: string) => {
     setProgress((current) => markStuck(current, item.id, text));
+  };
+
+  const handleChunk = (chunkId: string, known: boolean) => {
+    setProgress((current) => markChunk(current, item.id, chunkId, known));
+  };
+
+  const handleOpenTier = (next: number) => {
+    setProgress((current) => openTier(current, item.id, next));
   };
 
   return (
@@ -99,8 +116,9 @@ export default function App() {
 
         <RetellPanel
           title="① 中文复述（对着图）"
-          subtitle="先说中文。按整体 → 部分 → 功能 → 过程说满 30 秒。"
-          referenceZh={item.referenceZh}
+          subtitle={`先说中文。按整体 → 部分 → 功能 → 过程说满 30 秒。当前对照原文为 ${tier} 档。`}
+          referenceZh={reference.zh}
+          referenceEn={reference.en}
           placeholder="用中文说一遍：它是什么、由什么组成、各部分干什么、怎么变化。"
           gate="withImage"
           gateLabel="对图能说"
@@ -111,13 +129,20 @@ export default function App() {
           onSentencesChange={setSentences}
         />
 
-        <ChunkPanel item={item} />
+        <ChunkPanel
+          item={item}
+          progress={itemProgress}
+          onChunk={handleChunk}
+          onOpenTier={handleOpenTier}
+          tier={tier}
+          onTierChange={setTier}
+        />
 
         <RetellPanel
           title="③ 合图复述"
           subtitle="点上面的「合上图鉴」，只看题目说一遍，中英都可以。"
-          referenceZh={item.referenceZh}
-          referenceEn={item.referenceEn}
+          referenceZh={reference.zh}
+          referenceEn={reference.en}
           placeholder="不看图，凭记忆说一遍。"
           gate="noImage"
           gateLabel="合图能说"
@@ -131,8 +156,8 @@ export default function App() {
         <RetellPanel
           title="④ 生成：补一个例子或比喻"
           subtitle="能举例子、打比方、给素材，才算真的有物可谈。"
-          referenceZh={item.referenceZh}
-          referenceEn={item.referenceEn}
+          referenceZh={reference.zh}
+          referenceEn={reference.en}
           placeholder="例如：它像一把收起来的伞，因为……"
           gate="generate"
           gateLabel="有想象和物料"

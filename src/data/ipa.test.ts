@@ -7,9 +7,10 @@ import { ITEMS } from './items';
 function englishStrings(): string[] {
   const out: string[] = [];
   for (const item of ITEMS) {
-    out.push(item.titleEn, item.referenceEn);
+    out.push(item.titleEn);
+    for (const reference of Object.values(item.references)) out.push(reference.en);
     for (const part of item.parts) out.push(part.labelEn, part.noteEn);
-    for (const chunk of [...item.chunks, ...item.advancedChunks]) out.push(chunk.en);
+    for (const chunk of item.chunks) out.push(chunk.en);
     for (const fact of item.science) out.push(fact.en);
   }
   for (const card of CARDS) out.push(card.exampleEn);
@@ -25,6 +26,22 @@ describe('ipa coverage', () => {
       }
     }
     expect([...missing]).toEqual([]);
+  });
+
+  it('every item offers all three expression tiers', () => {
+    for (const item of ITEMS) {
+      for (const tier of [1, 2, 3] as const) {
+        const count = item.chunks.filter((chunk) => chunk.tier === tier).length;
+        expect(count).toBeGreaterThan(0);
+        expect(item.references[tier].zh.length).toBeGreaterThan(0);
+        expect(item.references[tier].en.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('chunk ids are unique so mastery can be tracked per chunk', () => {
+    const ids = ITEMS.flatMap((item) => item.chunks.map((chunk) => chunk.id));
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('debates stay in Chinese so no IPA is required', () => {

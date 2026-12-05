@@ -4,8 +4,10 @@ import {
   computeStage,
   defaultItemProgress,
   loadProgress,
+  markChunk,
   markGate,
   markStuck,
+  openTier,
   recentStuckTrend,
   type ProgressMap,
   type StorageLike
@@ -69,6 +71,46 @@ describe('markStuck', () => {
     const progress = markStuck({}, 'corn', '玉米芯不会说', NOW);
     expect(progress.corn.stuck).toHaveLength(1);
     expect(progress.corn.interval).toBe(1);
+  });
+});
+
+describe('markChunk', () => {
+  it('records a known chunk once', () => {
+    let progress = markChunk({}, 'corn', 'corn-t1-1', true, NOW);
+    progress = markChunk(progress, 'corn', 'corn-t1-1', true, NOW);
+    expect(progress.corn.chunks).toEqual(['corn-t1-1']);
+  });
+
+  it('removes a chunk when unmarked', () => {
+    let progress = markChunk({}, 'corn', 'corn-t1-1', true, NOW);
+    progress = markChunk(progress, 'corn', 'corn-t1-1', false, NOW);
+    expect(progress.corn.chunks).toEqual([]);
+  });
+});
+
+describe('openTier', () => {
+  it('opens a tier manually and is idempotent', () => {
+    let progress = openTier({}, 'corn', 2);
+    progress = openTier(progress, 'corn', 2);
+    expect(progress.corn.openTiers).toEqual([2]);
+  });
+});
+
+describe('loadProgress with legacy data', () => {
+  it('fills in missing chunk fields instead of dropping the entry', () => {
+    const legacy = JSON.stringify({
+      corn: {
+        gates: { withImage: true, noImage: false, generate: false },
+        stuck: [],
+        lastSeen: NOW,
+        interval: 2,
+        level: 1
+      }
+    });
+    const loaded = loadProgress(fakeStorage(legacy));
+    expect(loaded.corn.chunks).toEqual([]);
+    expect(loaded.corn.openTiers).toEqual([]);
+    expect(loaded.corn.gates.withImage).toBe(true);
   });
 });
 

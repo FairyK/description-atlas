@@ -24,7 +24,11 @@ export type ZhPronunciation = Pronunciation & {
   pinyin: string;
 };
 
+export type ChunkTier = 1 | 2 | 3;
+
 export type Chunk = {
+  id: string;
+  tier: ChunkTier;
   zh: string;
   en: string;
   pronEn: Pronunciation;
@@ -32,6 +36,11 @@ export type Chunk = {
 };
 
 export type ScienceFact = {
+  zh: string;
+  en: string;
+};
+
+export type Reference = {
   zh: string;
   en: string;
 };
@@ -46,12 +55,10 @@ export type Item = {
   parts: Part[];
   process: string[];
   chunks: Chunk[];
-  advancedChunks: Chunk[];
   science: ScienceFact[];
   variants: string[];
   cardIds: string[];
-  referenceZh: string;
-  referenceEn: string;
+  references: Record<ChunkTier, Reference>;
 };
 
 export type CardKind = 'expression' | 'logic' | 'debate';

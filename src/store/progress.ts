@@ -9,6 +9,10 @@ export type ItemProgress = {
   lastSeen: number;
   interval: number;
   level: number;
+  /** 已标记“会说”的词块 id */
+  chunks: string[];
+  /** 用户手动提前打开的难度档 */
+  openTiers: number[];
 };
 
 export type ProgressMap = Record<string, ItemProgress>;
@@ -38,7 +42,9 @@ export function defaultItemProgress(level = 1): ItemProgress {
     stuck: [],
     lastSeen: 0,
     interval: 1,
-    level
+    level,
+    chunks: [],
+    openTiers: []
   };
 }
 
@@ -74,6 +80,14 @@ function isItemProgress(value: unknown): value is ItemProgress {
   );
 }
 
+function normalize(value: ItemProgress): ItemProgress {
+  return {
+    ...value,
+    chunks: Array.isArray(value.chunks) ? value.chunks : [],
+    openTiers: Array.isArray(value.openTiers) ? value.openTiers : []
+  };
+}
+
 export function loadProgress(storage?: StorageLike): ProgressMap {
   const store = resolveStorage(storage);
   if (!store) return {};
@@ -84,7 +98,7 @@ export function loadProgress(storage?: StorageLike): ProgressMap {
     if (typeof parsed !== 'object' || parsed === null) return {};
     const out: ProgressMap = {};
     for (const [id, value] of Object.entries(parsed as Record<string, unknown>)) {
-      if (isItemProgress(value)) out[id] = value;
+      if (isItemProgress(value)) out[id] = normalize(value);
     }
     return out;
   } catch {
@@ -137,6 +151,44 @@ export function markStuck(
       stuck: [...previous.stuck, { text: trimmed, at: now }],
       interval: 1,
       lastSeen: now
+    }
+  };
+}
+
+/** 标记某个词块“会说 / 还不会”。只记录自评，不判对错。 */
+export function markChunk(
+  progress: ProgressMap,
+  itemId: string,
+  chunkId: string,
+  known: boolean,
+  now = Date.now()
+): ProgressMap {
+  const previous = progress[itemId] ?? defaultItemProgress();
+  const chunks = known
+    ? previous.chunks.includes(chunkId)
+      ? previous.chunks
+      : [...previous.chunks, chunkId]
+    : previous.chunks.filter((id) => id !== chunkId);
+
+  return {
+    ...progress,
+    [itemId]: {
+      ...previous,
+      chunks,
+      lastSeen: now
+    }
+  };
+}
+
+/** 用户觉得当前档太简单，手动提前打开更高一档。 */
+export function openTier(progress: ProgressMap, itemId: string, tier: number): ProgressMap {
+  const previous = progress[itemId] ?? defaultItemProgress();
+  if (previous.openTiers.includes(tier)) return progress;
+  return {
+    ...progress,
+    [itemId]: {
+      ...previous,
+      openTiers: [...previous.openTiers, tier]
     }
   };
 }

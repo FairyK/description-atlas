@@ -193,6 +193,56 @@ textarea {
   min-width: 0;
 }
 
+.chunk-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  cursor: pointer;
+  align-items: center;
+}
+
+.chunk-check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tier-note {
+  margin-top: 12px;
+  border-left: 3px solid var(--primary);
+  background: var(--primary-soft);
+  border-radius: 0 8px 8px 0;
+  padding: 10px 12px;
+}
+
+.flash-card {
+  border: 0.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 28px 20px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.flash-zh {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.flash-en {
+  font-size: 15px;
+}
+
+.flash-hint {
+  font-size: 12px;
+}
+
 .entext {
   line-height: 1.9;
 }

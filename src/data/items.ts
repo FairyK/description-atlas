@@ -49,10 +49,126 @@ export const ITEMS: Item[] = [
     ],
     chunks: [
       {
+        id: 'corn-t1-1',
+        tier: 1,
+        zh: '这是玉米。',
+        en: 'This is corn.',
+        pronEn: {
+          ipa: '/ðɪs ɪz kɔːrn/',
+          mouth: 'this：双唇放松，舌尖轻触上齿背；corn：口腔打开，双唇略收圆。',
+          tongue: '/ð/ 舌尖轻触上齿背；/ɪ/ 舌前部抬高；/ɔː/ 舌后部低平。',
+          commonError: '把 /ð/ 读成 /d/，或 /ɔː/ 读成 /oʊ/。'
+        },
+        pronZh: {
+          pinyin: 'yù mǐ',
+          ipa: '/y/ 与 /i/',
+          mouth: '“玉”双唇撮圆；“米”双唇放平不圆。',
+          tongue: '“玉”舌前部抬高、舌尖抵下齿背；“米”舌位高而前。',
+          commonError: '把“玉米”读成“yì mǐ”，撮口不够。'
+        }
+      },
+      {
+        id: 'corn-t1-2',
+        tier: 1,
+        zh: '它是黄色的。',
+        en: 'It is yellow.',
+        pronEn: {
+          ipa: '/ɪt ɪz ˈjɛloʊ/',
+          mouth: 'yellow：双唇先展后收圆，尾音 /oʊ/ 双唇渐圆。',
+          tongue: '/j/ 舌前部抬向硬腭；/ɛ/ 舌位中前；/l/ 舌尖抵上齿龈。',
+          commonError: '把 /ɛ/ 读成 /eɪ/，听起来像“yeilow”。'
+        },
+        pronZh: {
+          pinyin: 'huáng sè',
+          ipa: '/xwaŋ/ 与 /sɤ/',
+          mouth: '“黄”双唇由圆到展；“色”口腔中等张开。',
+          tongue: '“黄”舌根接近软腭（后鼻音）；“色”是平舌擦音，舌尖接近上齿背。',
+          commonError: '把“色”读成 shè，误用翘舌。'
+        }
+      },
+      {
+        id: 'corn-t1-3',
+        tier: 1,
+        zh: '它有绿色的叶子。',
+        en: 'It has green leaves.',
+        pronEn: {
+          ipa: '/ɪt hæz ɡriːn liːvz/',
+          mouth: 'green：嘴角展开；leaves：/iː/ 嘴角向两侧展，尾音 /vz/ 唇齿接触。',
+          tongue: '/ɡ/ 舌后部抬起；/iː/ 舌前部高抬；/v/ 上齿轻触下唇。',
+          commonError: '把 leaves 读成 leaf，漏掉词尾 /vz/。'
+        },
+        pronZh: {
+          pinyin: 'lǜ sè',
+          ipa: '/ly/ 与 /sɤ/',
+          mouth: '“绿”双唇撮圆；“色”口型中等。',
+          tongue: '“绿”舌面前部抬向硬腭，撮口；“色”平舌擦音。',
+          commonError: '把“绿”读成 lù，撮口不到位。'
+        }
+      },
+      {
+        id: 'corn-t1-4',
+        tier: 1,
+        zh: '里面有很多玉米粒。',
+        en: 'It has many kernels inside.',
+        pronEn: {
+          ipa: '/ɪt hæz ˈmɛni ˈkɜːrnəlz ɪnˈsaɪd/',
+          mouth: 'kernels：双唇放松；inside：重音在后，/aɪ/ 双唇由展到大开。',
+          tongue: '/k/ 舌后部抬起；/ɜːr/ 舌中部略抬并卷舌；/aɪ/ 由低到高滑动。',
+          commonError: '把 kernel 读成两个重音，或漏掉 /z/。'
+        },
+        pronZh: {
+          pinyin: 'lì',
+          ipa: '/li/',
+          mouth: '双唇自然张开，气流从舌两侧出来。',
+          tongue: '舌尖抵住上齿龈，舌面不放平。',
+          commonError: '把“粒”读成 nì，鼻音过重。'
+        }
+      },
+      {
+        id: 'corn-t1-5',
+        tier: 1,
+        zh: '它摸起来一粒一粒的。',
+        en: 'It feels bumpy.',
+        pronEn: {
+          ipa: '/ɪt fiːlz ˈbʌmpi/',
+          mouth: 'bumpy：双唇放松，发 /ʌ/ 时口型中等张开。',
+          tongue: '/b/ 双唇爆破；/ʌ/ 舌位中低；/mp/ 双唇闭合再爆破。',
+          commonError: '把 /ʌ/ 读成 /ɑː/，听起来像“barmpy”。'
+        },
+        pronZh: {
+          pinyin: 'mō',
+          ipa: '/mwo/',
+          mouth: '双唇先闭后开，口腔中等张开。',
+          tongue: '“摸”声母是双唇鼻音，舌位自然放平。',
+          commonError: '把“摸”读成 māo，韵母滑动过多。'
+        }
+      },
+      {
+        id: 'corn-t1-6',
+        tier: 1,
+        zh: '中间有一根硬芯。',
+        en: "There's a hard cob in the middle.",
+        pronEn: {
+          ipa: '/ðɛrz ə hɑːrd kɑːb ɪn ðə ˈmɪdl/',
+          mouth: 'hard：口腔打开；cob：双唇张大；middle：/ɪ/ 嘴角略展。',
+          tongue: '/h/ 气流从声门擦出；/ɑː/ 舌后部低平；/d/ 舌尖抵上齿龈。',
+          commonError: '把 /ɑː/ 读得太短，或漏掉 hard 的 /d/。'
+        },
+        pronZh: {
+          pinyin: 'xīn',
+          ipa: '/ɕin/',
+          mouth: '嘴角略展，齿间留窄缝。',
+          tongue: '舌面前部抬向硬腭，收尾时舌尖抵上齿龈（前鼻音）。',
+          commonError: '把“芯”读成 xīng，误用后鼻音。'
+        }
+      },
+      {
+        id: 'corn-t2-1',
+        tier: 2,
         zh: '它是一根玉米。',
         en: "It's an ear of corn.",
         pronEn: {
-          ipa: '/ɪr ɪz ən ɪr əv kɔːrn/',
+          ipa: '/ɪts ən ɪr əv kɔːrn/',
           mouth: 'ear：嘴角略向两边展，双唇不圆。',
           tongue: '舌前部抬向硬腭，随后舌身略后缩（美式带轻微卷舌色彩）。',
           commonError: '把 /ɪr/ 读成重重的“衣儿”，卷舌过度。'
@@ -66,13 +182,15 @@ export const ITEMS: Item[] = [
         }
       },
       {
-        zh: '外面裹着几层绿色的叶子。',
-        en: "It's wrapped in layers of green leaves.",
+        id: 'corn-t2-2',
+        tier: 2,
+        zh: '外面裹着几层绿色的苞叶。',
+        en: "It's wrapped in layers of green husks.",
         pronEn: {
-          ipa: '/ræpt ɪn ˈleɪərz əv ɡriːn liːvz/',
-          mouth: 'wrapped：双唇先张大再收小；leaves：嘴角展。',
-          tongue: '/r/ 舌尖后缩、舌两侧上抬；/æ/ 舌位低而前。',
-          commonError: '漏掉词尾 /pt/，读成“rap”。'
+          ipa: '/ɪts ræpt ɪn ˈleɪərz əv ɡriːn hʌsks/',
+          mouth: 'wrapped：双唇先张大再收小；husks：/ʌ/ 口型中等，尾音 /sks/ 齿间窄缝。',
+          tongue: '/r/ 舌尖后缩、舌两侧上抬；/æ/ 舌位低而前；/pt/ 舌尖抵上齿龈再爆破。',
+          commonError: '漏掉词尾 /pt/，把 wrapped 读成“rap”。'
         },
         pronZh: {
           pinyin: 'bāo yè',
@@ -83,47 +201,15 @@ export const ITEMS: Item[] = [
         }
       },
       {
-        zh: '摸起来一粒一粒的。',
-        en: 'It feels bumpy.',
-        pronEn: {
-          ipa: '/ɪt fiːlz ˈbʌmpi/',
-          mouth: 'bumpy：双唇放松，发 /ʌ/ 时口型中等张开。',
-          tongue: '/b/ 双唇爆破；/ʌ/ 舌位中低；/mp/ 双唇闭合再爆破。',
-          commonError: '把 /ʌ/ 读成 /ɑː/，听起来像“barmpy”。'
-        },
-        pronZh: {
-          pinyin: 'lì',
-          ipa: '/l/',
-          mouth: '双唇自然张开，气流从舌两侧出来。',
-          tongue: '舌尖抵住上齿龈，舌面不放平。',
-          commonError: '把“粒”读成 nì，鼻音过重。'
-        }
-      },
-      {
-        zh: '中间有一根硬芯。',
-        en: "There's a hard cob in the middle.",
-        pronEn: {
-          ipa: '/kɑːb/',
-          mouth: 'cob：双唇张大，口腔打开。',
-          tongue: '舌后部低平，舌尖不碰上齿龈。',
-          commonError: '英式 /ɒ/ 与美式 /ɑː/ 混用，读得忽长忽短。'
-        },
-        pronZh: {
-          pinyin: 'xīn',
-          ipa: '/ɕin/',
-          mouth: '嘴角略展，齿间留窄缝。',
-          tongue: '舌面前部抬向硬腭，收尾时舌尖抵上齿龈（前鼻音）。',
-          commonError: '把“芯”读成 xīng，误用后鼻音。'
-        }
-      },
-      {
+        id: 'corn-t2-3',
+        tier: 2,
         zh: '顶上有一缕细丝。',
-        en: "There's silk on top.",
+        en: "There's a tuft of silk on top.",
         pronEn: {
-          ipa: '/sɪlk/',
-          mouth: 'silk：嘴角略展，气流从齿间窄缝擦出。',
-          tongue: '/s/ 舌尖靠近上齿龈；/l/ 舌尖抵上齿龈；/k/ 舌后部抬起。',
-          commonError: '漏掉 /l/，读成 /sɪk/。'
+          ipa: '/ðɛrz ə tʌft əv sɪlk ɑːn tɑːp/',
+          mouth: 'tuft：双唇放松；silk：嘴角略展，气流从齿间窄缝擦出。',
+          tongue: '/t/ 舌尖抵上齿龈；/ʌ/ 舌位中低；/l/ 舌尖抵上齿龈；/k/ 舌后部抬起。',
+          commonError: '漏掉 /l/，把 silk 读成 /sɪk/。'
         },
         pronZh: {
           pinyin: 'xū',
@@ -134,6 +220,46 @@ export const ITEMS: Item[] = [
         }
       },
       {
+        id: 'corn-t2-4',
+        tier: 2,
+        zh: '剥开叶子，里面是一排排黄色的玉米粒。',
+        en: 'Peel the husks and you see rows of yellow kernels.',
+        pronEn: {
+          ipa: '/piːl ðə hʌsks ænd juː siː roʊz əv ˈjɛloʊ ˈkɜːrnəlz/',
+          mouth: 'peel：嘴角向两侧展；rows：双唇由圆到展。',
+          tongue: '/p/ 双唇爆破；/iː/ 舌前部高抬；/roʊ/ 舌尖后缩后圆唇滑动。',
+          commonError: '把 rows 读成 /raʊz/，双元音滑动过头。'
+        },
+        pronZh: {
+          pinyin: 'pái',
+          ipa: '/pʰai/',
+          mouth: '双唇先闭后开，送气明显。',
+          tongue: '“排”声母是送气双唇音，韵母由 /a/ 滑向 /i/。',
+          commonError: '把“排”读成 bái，不送气。'
+        }
+      },
+      {
+        id: 'corn-t2-5',
+        tier: 2,
+        zh: '它摸起来一粒一粒的，有点粗糙。',
+        en: 'It feels bumpy and a little rough.',
+        pronEn: {
+          ipa: '/ɪt fiːlz ˈbʌmpi ænd ə ˈlɪtl rʌf/',
+          mouth: 'rough：双唇放松，/ʌ/ 口型中等，尾音 /f/ 上齿轻触下唇。',
+          tongue: '/f/ 唇齿擦音；/ʌ/ 舌位中低；/l/ 舌尖抵上齿龈。',
+          commonError: '把 rough 读成 /rʌf/ 之外的 /ruːf/，元音拖长。'
+        },
+        pronZh: {
+          pinyin: 'cū cāo',
+          ipa: '/tsʰu/ 与 /tsʰau/',
+          mouth: '“粗”双唇撮圆；“糙”口型由开到合。',
+          tongue: '两字都是平舌送气音，舌尖接近上齿背。',
+          commonError: '把“粗”读成 chū，误用翘舌。'
+        }
+      },
+      {
+        id: 'corn-t2-6',
+        tier: 2,
         zh: '它是从种子长出来的。',
         en: 'It grows from a seed.',
         pronEn: {
@@ -143,16 +269,16 @@ export const ITEMS: Item[] = [
           commonError: '/iː/ 读得不够长，或词尾 /d/ 丢失。'
         },
         pronZh: {
-          pinyin: 'jiē gǎn',
-          ipa: '/tɕjɛ/ 与 /kan/',
-          mouth: '“秸秆”两字口型都中等张开。',
-          tongue: '“秆”是舌根音，舌后部抬起抵软腭。',
-          commonError: '把“秆”读成 gāng，误用后鼻音。'
+          pinyin: 'zhǒng zi',
+          ipa: '/ʈʂʊŋ/ 与 /tsɨ/',
+          mouth: '“种”翘舌、双唇略圆；“子”平舌、口型扁平。',
+          tongue: '“种”舌尖上翘抵硬腭前部（后鼻音）；“子”舌尖接近上齿背。',
+          commonError: '把“种子”读成 zǒng zi，前后鼻音与平翘舌都错。'
         }
-      }
-    ],
-    advancedChunks: [
+      },
       {
+        id: 'corn-t3-1',
+        tier: 3,
         zh: '玉米粒一排排排在玉米芯上。',
         en: 'The kernels are arranged in rows around the cob.',
         pronEn: {
@@ -170,6 +296,8 @@ export const ITEMS: Item[] = [
         }
       },
       {
+        id: 'corn-t3-2',
+        tier: 3,
         zh: '苞叶保护玉米粒不受虫害。',
         en: 'The husk protects the kernels from pests.',
         pronEn: {
@@ -187,6 +315,8 @@ export const ITEMS: Item[] = [
         }
       },
       {
+        id: 'corn-t3-3',
+        tier: 3,
         zh: '玉米是禾本科植物，在炎热天气里长得很快。',
         en: 'Corn is a grass that grows fast in hot weather.',
         pronEn: {
@@ -201,6 +331,63 @@ export const ITEMS: Item[] = [
           mouth: '三个字口型都中等张开。',
           tongue: '“禾”舌根擦音；“科”是送气舌根音。',
           commonError: '把“科”读成 gē，不送气。'
+        }
+      },
+      {
+        id: 'corn-t3-4',
+        tier: 3,
+        zh: '每一根玉米须都是一朵雌花的柱头。',
+        en: 'Each strand of silk is the style of one flower.',
+        pronEn: {
+          ipa: '/iːtʃ strænd əv sɪlk ɪz ðə staɪl əv wʌn ˈflaʊər/',
+          mouth: 'strand：/æ/ 双唇张大；style：/aɪ/ 双唇由展到大开。',
+          tongue: '/tʃ/ 舌尖抵上齿龈后放开；/str/ 舌尖靠近上齿龈后卷。',
+          commonError: '把 strand 读成 /stænd/，漏掉 /r/。'
+        },
+        pronZh: {
+          pinyin: 'zhù tóu',
+          ipa: '/ʈʂu/ 与 /tʰoʊ/',
+          mouth: '“柱”翘舌、双唇略圆；“头”送气、口型由圆到展。',
+          tongue: '“柱”舌尖上翘抵硬腭前部；“头”舌尖抵上齿龈后弹开。',
+          commonError: '把“柱”读成 zù，误用平舌。'
+        }
+      },
+      {
+        id: 'corn-t3-5',
+        tier: 3,
+        zh: '它像一把收起来的伞。',
+        en: 'It looks like a folded umbrella.',
+        pronEn: {
+          ipa: '/ɪt lʊks laɪk ə ˈfoʊldɪd ʌmˈbrɛlə/',
+          mouth: 'looks：双唇放松；umbrella：重音在第二音节，/ɛ/ 嘴角略展。',
+          tongue: '/ʊ/ 舌后部抬高、双唇略圆；/br/ 双唇爆破后舌尖卷起。',
+          commonError: '把 umbrella 重音放在第一音节，读成“UMbrella”。'
+        },
+        pronZh: {
+          pinyin: 'sǎn',
+          ipa: '/san/',
+          mouth: '口型中等张开，收尾时舌尖抵上齿龈。',
+          tongue: '“伞”是平舌擦音起头，前鼻音收尾。',
+          commonError: '把“伞”读成 shǎn，误用翘舌。'
+        }
+      },
+      {
+        id: 'corn-t3-6',
+        tier: 3,
+        zh: '先发芽，再抽穗，最后灌浆成熟。',
+        en: 'It sprouts first, then tassels, and finally ripens.',
+        pronEn: {
+          ipa: '/ɪt spraʊts fɜːrst ðɛn ˈtæsəlz ænd ˈfaɪnəli ˈraɪpənz/',
+          mouth: 'sprouts：双唇由圆到展；ripens：/aɪ/ 双唇由展到大开。',
+          tongue: '/spr/ 舌尖靠近上齿龈后卷；/tæ/ 舌尖抵上齿龈；/pənz/ 双唇闭合后放开。',
+          commonError: '把 tassels 读成 /ˈtɑːsəlz/，元音后移。'
+        },
+        pronZh: {
+          pinyin: 'chōu suì',
+          ipa: '/ʈʂʰoʊ/ 与 /swei/',
+          mouth: '“抽”翘舌送气；“穗”平舌、双唇由圆到展。',
+          tongue: '“抽”舌尖上翘抵硬腭前部；“穗”舌尖接近上齿背。',
+          commonError: '把“穗”读成 shuì，误用翘舌。'
         }
       }
     ],
@@ -241,9 +428,19 @@ export const ITEMS: Item[] = [
       'c-time',
       'c-clarity'
     ],
-    referenceZh:
-      '这是一根玉米。外面裹着几层绿色的苞叶，顶上有一缕细丝。剥开叶子，里面是一排排黄色的玉米粒，中间有一根硬硬的玉米芯。它摸起来一粒一粒的，有点粗糙。玉米是从种子长出来的：先发芽，再抽穗，最后灌浆成熟。',
-    referenceEn:
-      "This is an ear of corn. It's wrapped in layers of green husks, with a tuft of silk on top. Peel the husks and you see rows of yellow kernels around a hard cob. It feels bumpy and a little rough. Corn grows from a seed: it sprouts, then tassels, and finally fills out and ripens."
+    references: {
+      1: {
+        zh: '这是玉米。它是黄色的。它有绿色的叶子，里面有很多玉米粒。中间有一根硬芯。它摸起来一粒一粒的。',
+        en: "This is corn. It is yellow. It has green leaves, and it has many kernels inside. There's a hard cob in the middle. It feels bumpy."
+      },
+      2: {
+        zh: '这是一根玉米。外面裹着几层绿色的苞叶，顶上有一缕细丝。剥开叶子，里面是一排排黄色的玉米粒，中间有一根硬硬的玉米芯。它摸起来一粒一粒的，有点粗糙。它是从种子长出来的：先发芽，再抽穗，最后成熟。',
+        en: "This is an ear of corn. It's wrapped in layers of green husks, with a tuft of silk on top. Peel the husks and you see rows of yellow kernels around a hard cob. It feels bumpy and a little rough. Corn grows from a seed: it sprouts, then tassels, and finally ripens."
+      },
+      3: {
+        zh: '这是一根玉米。剥开苞叶，玉米粒一排排排在玉米芯上，每一根玉米须都是一朵雌花的柱头。苞叶保护玉米粒不受虫害。玉米是禾本科植物，在炎热天气里长得很快。它像一把收起来的伞：苞叶是伞面，玉米粒藏在里面。',
+        en: "This is an ear of corn. Peel back the husks: the kernels are arranged in rows around the cob, and each strand of silk is the style of one flower. The husk protects the kernels from pests. Corn is a grass that grows fast in hot weather. It looks like a folded umbrella: the husks are the canopy, and the kernels are hidden inside."
+      }
+    }
   }
 ];
