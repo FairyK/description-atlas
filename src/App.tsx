@@ -8,6 +8,7 @@ import { MatchExercise } from './components/MatchExercise';
 import { ProgressPanel } from './components/ProgressPanel';
 import { RetellPanel } from './components/RetellPanel';
 import { Scaffold } from './components/Scaffold';
+import { ThemeBrowser } from './components/ThemeBrowser';
 import { ITEMS } from './data/items';
 import { THEMES } from './data/themes';
 import { recommendedTier } from './lib/tiers';
@@ -34,6 +35,7 @@ export default function App() {
   const [logicTemplate, setLogicTemplate] = useState<string | null>(null);
   const [progress, setProgress] = useState<ProgressMap>(() => loadProgress());
   const [tier, setTier] = useState<ChunkTier>(1);
+  const [showCatalog, setShowCatalog] = useState(false);
 
   const item = ITEMS.find((candidate) => candidate.id === itemId) ?? ITEMS[0];
   const theme = THEMES.find((candidate) => candidate.id === item.themeId);
@@ -83,11 +85,20 @@ export default function App() {
           <button
             key={candidate.id}
             className={candidate.id === item.id ? 'primary' : undefined}
-            onClick={() => setItemId(candidate.id)}
+            onClick={() => {
+              setItemId(candidate.id);
+              setShowCatalog(false);
+            }}
           >
             {candidate.titleZh}
           </button>
         ))}
+        <button
+          className={showCatalog ? 'primary' : undefined}
+          onClick={() => setShowCatalog((value) => !value)}
+        >
+          {showCatalog ? '收起目录' : '图鉴目录'}
+        </button>
         <span className="muted">
           主题：{theme?.domain} / {theme?.nameZh}
         </span>
@@ -110,6 +121,17 @@ export default function App() {
 
       <main>
         {templateName && <p className="muted">当前骨架：{templateName}</p>}
+
+        {showCatalog && (
+          <ThemeBrowser
+            currentId={item.id}
+            progress={progress}
+            onSelect={(nextId) => {
+              setItemId(nextId);
+              setShowCatalog(false);
+            }}
+          />
+        )}
 
         {!hideAtlas && <AtlasCard item={item} />}
         <Scaffold level={level} />
