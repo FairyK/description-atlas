@@ -1,28 +1,60 @@
 import { useState } from 'react';
 import type { Item } from '../types';
+import { EnText } from './EnText';
 import { PronunciationCard } from './PronunciationCard';
 
 export function ChunkPanel({ item }: { item: Item }) {
-  const [active, setActive] = useState(0);
-  const chunk = item.chunks[active];
+  const [showBasic, setShowBasic] = useState(true);
+  const [activeKey, setActiveKey] = useState(item.chunks[0]?.en ?? '');
+
+  const all = [...item.chunks, ...item.advancedChunks];
+  const active = all.find((chunk) => chunk.en === activeKey) ?? all[0];
+
+  const groups = [
+    { label: '基础词块', list: item.chunks, visible: showBasic },
+    { label: '进阶词块', list: item.advancedChunks, visible: true }
+  ];
 
   return (
     <section className="card">
-      <h2>英文映射</h2>
-      <p className="muted">先说中文，再把中文换成可以整体调用的英文词块。点任意一块看它的口型与舌位。</p>
-      <div className="stack">
-        {item.chunks.map((candidate, index) => (
-          <button
-            key={candidate.en}
-            className={index === active ? 'primary' : undefined}
-            style={{ textAlign: 'left' }}
-            onClick={() => setActive(index)}
-          >
-            {candidate.zh} → {candidate.en}
-          </button>
-        ))}
+      <div className="row" style={{ justifyContent: 'space-between' }}>
+        <h2>英文映射</h2>
+        <button onClick={() => setShowBasic((value) => !value)}>
+          {showBasic ? '隐藏基础词块' : '显示基础词块'}
+        </button>
       </div>
-      {chunk && <PronunciationCard chunk={chunk} />}
+      <p className="muted">
+        左边中文、右边英文并排对照。点任意一行，看它的口型与舌位。觉得基础词块太简单，可以直接隐藏。
+      </p>
+
+      {groups.map((group) =>
+        group.visible && group.list.length > 0 ? (
+          <div key={group.label} style={{ marginTop: 12 }}>
+            <h3>{group.label}</h3>
+            <div className="stack">
+              {group.list.map((chunk) => (
+                <div
+                  className="pair"
+                  key={chunk.en}
+                  onClick={() => setActiveKey(chunk.en)}
+                  style={{
+                    cursor: 'pointer',
+                    borderColor:
+                      active?.en === chunk.en ? 'var(--primary)' : 'var(--line)'
+                  }}
+                >
+                  <div className="pair-zh">{chunk.zh}</div>
+                  <div className="pair-en">
+                    <EnText text={chunk.en} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null
+      )}
+
+      {active && <PronunciationCard chunk={active} />}
     </section>
   );
 }

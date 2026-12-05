@@ -31,6 +31,11 @@ export type Chunk = {
   pronZh: ZhPronunciation;
 };
 
+export type ScienceFact = {
+  zh: string;
+  en: string;
+};
+
 export type Item = {
   id: string;
   themeId: string;
@@ -41,6 +46,8 @@ export type Item = {
   parts: Part[];
   process: string[];
   chunks: Chunk[];
+  advancedChunks: Chunk[];
+  science: ScienceFact[];
   variants: string[];
   cardIds: string[];
   referenceZh: string;

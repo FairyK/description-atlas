@@ -100,7 +100,7 @@ export default function App() {
         <RetellPanel
           title="① 中文复述（对着图）"
           subtitle="先说中文。按整体 → 部分 → 功能 → 过程说满 30 秒。"
-          reference={item.referenceZh}
+          referenceZh={item.referenceZh}
           placeholder="用中文说一遍：它是什么、由什么组成、各部分干什么、怎么变化。"
           gate="withImage"
           gateLabel="对图能说"
@@ -116,7 +116,8 @@ export default function App() {
         <RetellPanel
           title="③ 合图复述"
           subtitle="点上面的「合上图鉴」，只看题目说一遍，中英都可以。"
-          reference={`${item.referenceZh}\n\n${item.referenceEn}`}
+          referenceZh={item.referenceZh}
+          referenceEn={item.referenceEn}
           placeholder="不看图，凭记忆说一遍。"
           gate="noImage"
           gateLabel="合图能说"
@@ -130,7 +131,8 @@ export default function App() {
         <RetellPanel
           title="④ 生成：补一个例子或比喻"
           subtitle="能举例子、打比方、给素材，才算真的有物可谈。"
-          reference={item.referenceEn}
+          referenceZh={item.referenceZh}
+          referenceEn={item.referenceEn}
           placeholder="例如：它像一把收起来的伞，因为……"
           gate="generate"
           gateLabel="有想象和物料"

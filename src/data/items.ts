@@ -151,6 +151,81 @@ export const ITEMS: Item[] = [
         }
       }
     ],
+    advancedChunks: [
+      {
+        zh: '玉米粒一排排排在玉米芯上。',
+        en: 'The kernels are arranged in rows around the cob.',
+        pronEn: {
+          ipa: '/ðə ˈkɜːrnəlz ɑːr əˈreɪndʒd ɪn roʊz əˈraʊnd ðə kɑːb/',
+          mouth: 'arranged：双唇放松，发 /dʒ/ 时嘴角略展。',
+          tongue: '/dʒ/ 舌尖抵上齿龈后放开；/r/ 舌尖后缩、舌两侧上抬。',
+          commonError: '把 arranged 读成两个音节，漏掉 /dʒ/。'
+        },
+        pronZh: {
+          pinyin: 'pái liè',
+          ipa: '/pʰai/ 与 /liɛ/',
+          mouth: '“排”双唇送气爆破；“列”嘴角展开。',
+          tongue: '“列”舌面前部抬向硬腭。',
+          commonError: '把“列”读成 niè，混淆 l 与 n。'
+        }
+      },
+      {
+        zh: '苞叶保护玉米粒不受虫害。',
+        en: 'The husk protects the kernels from pests.',
+        pronEn: {
+          ipa: '/ðə hʌsk prəˈtɛkts ðə ˈkɜːrnəlz frəm pɛsts/',
+          mouth: 'protects：双唇轻闭再送气；pests：/s/ 时嘴角略展。',
+          tongue: '/tɛ/ 舌尖抵上齿龈后弹开；/ps/ 舌尖靠近上齿龈。',
+          commonError: '把重音放在 pro- 而不是 -tects。'
+        },
+        pronZh: {
+          pinyin: 'chóng hài',
+          ipa: '/ʈʂʰʊŋ/ 与 /xai/',
+          mouth: '“虫”翘舌送气；“害”口腔打开。',
+          tongue: '“虫”舌尖上翘抵硬腭前部；“害”舌根接近软腭。',
+          commonError: '把“虫”读成平舌 cóng。'
+        }
+      },
+      {
+        zh: '玉米是禾本科植物，在炎热天气里长得很快。',
+        en: 'Corn is a grass that grows fast in hot weather.',
+        pronEn: {
+          ipa: '/kɔːrn ɪz ə ɡræs ðæt ɡroʊz fæst ɪn hɑːt ˈwɛðər/',
+          mouth: 'grass：双唇张大；weather：/ð/ 时双唇放松。',
+          tongue: '/ð/ 舌尖轻触上齿背；/æ/ 舌位低而前。',
+          commonError: '把 weather 读成 wether，漏掉 /ð/。'
+        },
+        pronZh: {
+          pinyin: 'hé běn kē',
+          ipa: '/xɤ/ /pən/ /kʰɤ/',
+          mouth: '三个字口型都中等张开。',
+          tongue: '“禾”舌根擦音；“科”是送气舌根音。',
+          commonError: '把“科”读成 gē，不送气。'
+        }
+      }
+    ],
+    science: [
+      {
+        zh: '玉米是禾本科一年生草本植物，原产美洲，约七千年前被人类驯化。',
+        en: 'Corn is a grass that was domesticated in the Americas about 7000 years ago.'
+      },
+      {
+        zh: '一根玉米棒通常有 16 到 18 行玉米粒，总数约八百粒。',
+        en: 'An ear of corn usually has 16 to 18 rows and about 800 kernels.'
+      },
+      {
+        zh: '每一根玉米须都是一朵雌花的柱头，一朵花对应一粒玉米。',
+        en: 'Each strand of silk is the style of one flower, and each flower becomes one kernel.'
+      },
+      {
+        zh: '玉米是 C4 植物，在高温强光下光合效率很高。',
+        en: 'Corn is a C4 plant, so it uses water and sunlight efficiently.'
+      },
+      {
+        zh: '玉米淀粉可用于造纸、纺织和可降解塑料。',
+        en: 'Corn starch is used in paper, textiles and biodegradable plastics.'
+      }
+    ],
     variants: [
       '换一个同类物：描述一根香蕉，它同样是果实，但结构完全不同。',
       '换一种顺序：先说生长过程，再从外到内说结构。',

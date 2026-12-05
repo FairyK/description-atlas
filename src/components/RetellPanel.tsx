@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { createRecorder, type Recorder } from '../lib/recorder';
 import { createTimer, type TimerMode } from '../lib/timer';
 import type { Gate } from '../store/progress';
+import { EnText } from './EnText';
 
 type Props = {
   title: string;
   subtitle: string;
-  reference: string;
+  referenceZh: string;
+  referenceEn?: string;
   placeholder: string;
   gate: Gate;
   gateLabel: string;
@@ -34,7 +36,8 @@ function splitSentences(text: string): string[] {
 export function RetellPanel({
   title,
   subtitle,
-  reference,
+  referenceZh,
+  referenceEn,
   placeholder,
   gateLabel,
   gateDone,
@@ -204,7 +207,12 @@ export function RetellPanel({
       {showReference && (
         <div style={{ marginTop: 8 }}>
           <h3>对照原文（先自己说，再看）</h3>
-          <p>{reference}</p>
+          <div className="pair">
+            <div className="pair-zh">{referenceZh}</div>
+            <div className="pair-en">
+              {referenceEn ? <EnText text={referenceEn} /> : <span className="muted">（本步只看中文）</span>}
+            </div>
+          </div>
         </div>
       )}
     </section>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Chunk } from '../types';
 import { isSpeechSupported, speak } from '../lib/speech';
+import { EnText } from './EnText';
 
 function MouthDiagram() {
   return (
@@ -26,9 +27,12 @@ export function PronunciationCard({ chunk }: { chunk: Chunk }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 140px', gap: 12 }}>
         <div>
           <p>
-            <strong>英文</strong>　{chunk.en}
+            <strong>英文</strong>
           </p>
-          <p className="muted">IPA：{chunk.pronEn.ipa}</p>
+          <p>
+            <EnText text={chunk.en} />
+          </p>
+          <p className="muted">整句音标：{chunk.pronEn.ipa}</p>
           <p>口型：{chunk.pronEn.mouth}</p>
           <p>舌位：{chunk.pronEn.tongue}</p>
           <p>常见错：{chunk.pronEn.commonError}</p>

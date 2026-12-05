@@ -1,5 +1,6 @@
 import { CARDS } from '../data/cards';
 import type { CardKind, Item } from '../types';
+import { EnText } from './EnText';
 
 const GROUPS: { kind: CardKind; label: string }[] = [
   { kind: 'expression', label: '表达手法' },
@@ -24,18 +25,18 @@ export function CardPanel({ item }: { item: Item }) {
               {list.map((card) => (
                 <div
                   key={card.id}
-                  style={{
-                    border: '0.5px solid var(--line)',
-                    borderRadius: 8,
-                    padding: 12
-                  }}
+                  style={{ border: '0.5px solid var(--line)', borderRadius: 8, padding: 12 }}
                 >
                   <p>
                     <strong>{card.titleZh}</strong>
                   </p>
                   <p>{card.bodyZh}</p>
-                  <p className="muted">例：{card.exampleZh}</p>
-                  <p className="muted">{card.exampleEn}</p>
+                  <div className="pair" style={{ background: 'var(--bg)' }}>
+                    <div className="pair-zh">例：{card.exampleZh}</div>
+                    <div className="pair-en">
+                      <EnText text={card.exampleEn} />
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
